@@ -1,0 +1,294 @@
+```html
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physio by Andrea | FT. Andrea Baccelliere Franco - Lechería</title>
+    <meta name="description" content="Menos dolor, más vida. Fisioterapia y Rehabilitación física centrada en tus objetivos en Lechería, Anzoátegui.">
+
+    <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración personalizada de Tailwind con la paleta exacta de @physio.byandrea -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#FDF6F8',   // Fondo crema-rosado suave
+                            100: '#FBE9EE',  // Rosa pastel claro
+                            200: '#F8C8D4',  // Rosa suave acento
+                            300: '#F49BB0',  // Chevron 1
+                            400: '#F16886',  // Chevron 2
+                            500: '#EE2B52',  // Coral vibrante principal (Chevron 3)
+                            600: '#D41C42',  // Hover coral intenso
+                            700: '#A61737',  // Borgoña medio
+                            800: '#7D152E',  // Borgoña editorial (títulos)
+                            900: '#4A0D1C',  // Borgoña profundo (texto contraste)
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(125, 21, 46, 0.08)',
+                        'card': '0 4px 20px -2px rgba(238, 43, 82, 0.07)',
+                        'glow': '0 8px 25px -4px rgba(238, 43, 82, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y animaciones suaves personalizadas */
+        body {
+            background-color: #FDF6F8;
+            color: #4A0D1C;
+            overflow-x: hidden;
+        }
+
+        /* Animación flotante para los destellos gráficos característicos de la marca */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(6deg); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        /* Personalización sutil de la barra de desplazamiento */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF6F8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F49BB0;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #EE2B52;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-200 selection:text-brand-900">
+
+    <!-- ===================================================================== -->
+    <!-- NOTIFICACIONES TOAST (Reemplazo moderno y seguro de alert/confirm)    -->
+    <!-- ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR (Sticky Glassmorphism)                   -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-brand-50/90 backdrop-blur-md border-b border-brand-200/60 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logotipo Oficial SVG Physio by Andrea -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-12 h-12 rounded-2xl bg-white shadow-card border border-brand-100 flex items-center justify-center p-2 group-hover:scale-105 transition-transform">
+                        <!-- 3 Chevrons progresivos característicos -->
+                        <svg viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                            <path d="M6 6L20 22L6 38" stroke="#F8B4C4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M24 6L38 22L24 38" stroke="#F26A85" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M42 6L56 22L42 38" stroke="#EE2B52" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-lg tracking-wider text-brand-800 leading-none">PHYSIO</span>
+                        <span class="text-[11px] font-semibold tracking-[0.22em] text-brand-500 mt-1">BY ANDREA</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de Navegación Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-brand-800">
+                    <a href="#inicio" class="hover:text-brand-500 transition-colors">Inicio</a>
+                    <a href="#servicios" class="hover:text-brand-500 transition-colors">Servicios</a>
+                    <a href="#mitos" class="hover:text-brand-500 transition-colors">Mitos vs. Realidad</a>
+                    <a href="#actualidades" class="hover:text-brand-500 transition-colors">Actualidades</a>
+                </nav>
+
+                <!-- Botones de Acción en Header -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <!-- Botón Ver Mis Citas -->
+                    <button onclick="openMyAppointmentsModal()" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-brand-100 text-brand-800 text-sm font-semibold border border-brand-200 transition-all shadow-sm">
+                        <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Mis Citas</span>
+                        <span id="appointments-badge" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white bg-brand-500 rounded-full">0</span>
+                    </button>
+
+                    <!-- CTA Principal Agendar -->
+                    <a href="#agendar" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold shadow-glow transition-all active:scale-95">
+                        <span>Agendar Cita</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <button onclick="openMyAppointmentsModal()" class="relative p-2.5 rounded-xl bg-white border border-brand-200 text-brand-800" aria-label="Mis citas">
+                        <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span id="appointments-badge-mobile" class="absolute -top-1.5 -right-1.5 px-1.5 py-0.5 text-[10px] font-bold text-white bg-brand-500 rounded-full">0</span>
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-white border border-brand-200 text-brand-800 focus:outline-none" aria-label="Abrir menú">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-brand-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-brand-800 font-semibold hover:bg-brand-50">Inicio</a>
+            <a href="#servicios" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-brand-800 font-semibold hover:bg-brand-50">Servicios Clínicos</a>
+            <a href="#mitos" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-brand-800 font-semibold hover:bg-brand-50">Mitos vs. Realidad</a>
+            <a href="#actualidades" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-brand-800 font-semibold hover:bg-brand-50">Actualidades en Fisioterapia</a>
+            <div class="pt-2">
+                <a href="#agendar" onclick="toggleMobileMenu()" class="block w-full text-center py-3.5 rounded-xl bg-brand-500 text-white font-bold shadow-glow">Agendar Cita Ahora</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN HERO: IDENTIDAD DE MARCA Y PROPUESTA DE VALOR                 -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+        <!-- Elementos gráficos decorativos (Destellos rosados estilo Instagram) -->
+        <svg class="absolute top-12 left-6 w-20 h-20 text-brand-300/50 animate-float-slow pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+            <polygon points="50,0 60,35 95,20 70,50 98,75 62,68 55,100 42,68 5,80 32,52 2,25 38,36"/>
+        </svg>
+        <svg class="absolute bottom-10 right-8 w-28 h-28 text-brand-400/25 animate-float-slow pointer-events-none" style="animation-delay: 2s;" viewBox="0 0 100 100" fill="currentColor">
+            <polygon points="50,0 60,35 95,20 70,50 98,75 62,68 55,100 42,68 5,80 32,52 2,25 38,36"/>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Columna Izquierda: Mensaje Principal -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Badge Ubicación y Especialidad -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-brand-200 shadow-card text-xs sm:text-sm font-semibold text-brand-700">
+                        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                        <span>Lechería, Anzoátegui • FT. Andrea Baccelliere Franco</span>
+                    </div>
+
+                    <!-- Slogan Principal -->
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-800 leading-[1.12] tracking-tight">
+                        Menos dolor, <br class="hidden sm:inline">
+                        <span class="text-brand-500 italic">más vida.</span>
+                    </h1>
+
+                    <!-- Descripción -->
+                    <p class="text-base sm:text-lg text-brand-900/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Fisioterapia y Rehabilitación física centrada en tus objetivos. Dejamos atrás los tratamientos genéricos para devolverte tu movilidad, fuerza y calidad de vida con ciencia y movimiento activo.
+                    </p>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#agendar" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-base shadow-glow transition-all transform hover:-translate-y-0.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <span>Agendar mi valoración</span>
+                        </a>
+
+                        <a href="#actualidades" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white hover:bg-brand-100 text-brand-800 font-bold text-base border border-brand-200 shadow-card transition-all">
+                            <span>Actualidades Fisio</span>
+                            <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Indicadores de Confianza / Enfoque -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-brand-200/70 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-brand-800">100%</p>
+                            <p class="text-xs text-brand-700 font-medium">Atención personalizada</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-brand-800">Activo</p>
+                            <p class="text-xs text-brand-700 font-medium">Basado en evidencia</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-brand-800">Lechería</p>
+                            <p class="text-xs text-brand-700 font-medium">Consultorio & Domicilio</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Tarjeta Visual Inspirada en su Infografía de Instagram -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-brand-200/80">
+                        <!-- Sello superior -->
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-brand-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full bg-brand-100 flex items-center justify-center text-brand-500 font-serif font-bold text-lg border-2 border-brand-300">
+                                    AB
+                                </div>
+                                <div>
+                                    <h2 class="font-bold text-brand-900 text-sm sm:text-base">FT. Andrea Baccelliere Franco</h2>
+                                    <p class="text-xs text-brand-500 font-semibold">@physio.byandrea</p>
+                                </div>
+                            </div>
+                            <a href="https://instagram.com/physio.byandrea" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-600 text-xs font-bold border border-brand-200 transition-colors">
+                                Seguir IG
+                            </a>
+                        </div>
+
+                        <!-- Mapa mental interactivo inspirado en su post: "¿En qué puede ayudarte un fisioterapeuta?" -->
+                        <div class="text-center mb-5">
+                            <span class="text-[11px] uppercase tracking-widest font-bold text-brand-500">Enfoque Integral</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-brand-800 mt-1">
+                                ¿En qué puede ayudarte un fisioterapeuta?
+                            </h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-2xl bg-brand-50 border border-brand-100 flex items-start gap-2.5">
+                                <span class="text-brand-500 mt-0.5">✦</span>
+                                <span class="text-xs sm:text-sm font-semibold text-brand-900">Aliviar el dolor muscular o articular</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-brand-50 border border-brand-100 flex items-start gap-2.5">
+                                <span class="text-brand-500 mt-0.5">✦</span>
+                                <span class="text-xs sm:text-sm font-semibold text-brand-900">Recuperarte después de una lesión</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-brand-50 border border-brand-100 flex items-start gap-2.5">
+                                <span class="text-brand-500 mt-0.5">✦</span>
+                                <span class="text-xs sm:text-sm font-semibold text-brand-900">Rehabilitarte tras una cirugía</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-brand-50 border border-brand-100 flex items-start gap-2.5">
+                                <span class="text-brand-500 mt-0.5">✦</span>
+                                <span class="text-xs sm:text-sm font-semibold text-brand-900">Acompañarte en tu regreso al ejercicio</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-brand-50 border border-brand-100 flex items-start gap-2.5">
+                                <span class="text-brand-500 mt-0.5">✦</span>
+                                <span class="text-xs sm:text-sm font-semibold text-brand-900">Prevenir futuras lesiones</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-brand-50 border border-brand-100 flex items-start gap-2.5">
+                                <span class="text-brand-500 mt-0.5">✦</span>
+                                <span class="text-xs sm:text-sm font-semibold text-brand-900">Mejorar tu calidad de vida</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-brand-100 flex items-center justify-between text-xs text-brand-700">
+                            <span>¿Listo para dar el primer paso?</span>
